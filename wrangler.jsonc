@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xevie",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "xevie-db",
+      "database_id": "b27ed2db-b8aa-48bf-b1f5-2e10660104c8",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "xevie-media"
+    },
+    {
+      "binding": "SLIPS_BUCKET",
+      "bucket_name": "xevie-slips-private"
+    }
+  ],
+  "vars": {
+    "SITE_URL": "https://xevie.wo-nad.workers.dev"
+  }
+}

@@ -1,0 +1,1558 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   XEVIE (เซวี่ เจ้าสาวผี) — Design Tokens & Shared Styles
+   อ้างอิงตาม design-reference/*.dc.html และ PROMPT.md 100%
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"],
+.dark {
+  color-scheme: dark;
+
+  /* โทเคนหลักตาม PROMPT.md */
+  --bg: #0a0510;
+  --card: #1a0d27;
+  --line: rgba(255, 143, 208, 0.3);
+  --pink: #ff6fc0;
+  --pink-soft: #ffb3de;
+  --blue: #9ad0ff;
+  --gold: #f0cf8a;
+  --cream: #fff1ea;
+  --muted: #cdb9da;
+
+  /* ตัวแปรเสริมสำหรับหน้าย่อยและหน้าผู้ดูแลร้าน (/admin) */
+  --bg-deep: #07030c;
+  --surface: #1a0d27;
+  --surface-card-top: #241134;
+  --surface-card-bottom: #14091f;
+  --surface-alt: #10061a;
+  --surface-glass: rgba(10, 5, 16, 0.86);
+  --text: #fff1ea;
+  --text-muted: #cdb9da;
+  --text-faint: #a790b8;
+
+  --pink-hover: #ff8acd;
+  --pink-light: #ffb3de;
+  --pink-tint: rgba(255, 111, 192, 0.14);
+  --blue-hover: #b6deff;
+  --blue-text: #9ad0ff;
+  --blue-soft: rgba(154, 208, 255, 0.16);
+  --gold-soft: rgba(240, 207, 138, 0.12);
+  --gold-text: #f0cf8a;
+
+  --border: rgba(255, 143, 208, 0.3);
+  --border-strong: #f0cf8a;
+  --border-subtle: rgba(255, 143, 208, 0.15);
+  --hairline-gold: rgba(240, 207, 138, 0.45);
+
+  --shadow-soft: 0 12px 36px -18px rgba(0, 0, 0, 0.75);
+  --shadow-hover: 0 0 40px rgba(255, 111, 192, 0.22);
+
+  --danger-bg: rgba(180, 36, 78, 0.22);
+  --danger-text: #ffd6e2;
+  --danger-border: rgba(255, 128, 168, 0.5);
+  --success-bg: rgba(38, 122, 88, 0.24);
+  --success-text: #cbf7e2;
+  --success-border: rgba(116, 218, 172, 0.45);
+
+  --btn-primary-bg: #ff6fc0;
+  --btn-primary-text: #1a0716;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #ffb3de;
+  --btn-secondary-border: #ff6fc0;
+  --field-bg: #10061a;
+  --footer-bg: #07030c;
+  --ecg-stroke: #ffb3de;
+}
+
+@font-face {
+  font-family: 'SOV_Yoona';
+  src: url('/fonts/SOV_Yoona.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 118%;
+}
+
+@font-face {
+  font-family: 'SOV_Yoona';
+  src: url('/fonts/SOV_Yoona-Bold.ttf') format('truetype');
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 118%;
+}
+
+@theme {
+  --font-sans: 'Prompt', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+  --font-heading: 'SOV_Yoona', 'Prompt', 'Noto Sans Thai', sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Prompt', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--cream);
+    font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--cream);
+    font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+    overflow-x: clip;
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'SOV_Yoona', 'Prompt', 'Noto Sans Thai', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    line-height: 1.38;
+  }
+
+  a {
+    color: var(--pink-soft);
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: rgba(255, 111, 192, 0.32);
+    color: var(--cream);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+/* ---------- Typography Helpers ---------- */
+.xevie-emblem-mask {
+  display: inline-block;
+  background-color: currentColor;
+  -webkit-mask-image: url('/art/xevie-emblem.png');
+  mask-image: url('/art/xevie-emblem.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.font-heading-th {
+  font-family: 'SOV_Yoona', 'Prompt', 'Noto Sans Thai', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.font-script-logo {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', 'Prompt', serif;
+  font-style: italic;
+}
+
+.xevie-eyebrow-italic {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cormorant Garamond', 'Prompt', serif;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+@media (max-width: 639px) {
+  .xevie-eyebrow-italic {
+    font-size: 20px;
+    gap: 8px;
+  }
+}
+
+/* ---------- Layout Container ---------- */
+.container-dc {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .container-dc {
+    padding-inline: 24px;
+  }
+}
+
+/* Legacy container alias used by /admin & auxiliary pages */
+.container-x {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .container-x {
+    padding-inline: 24px;
+  }
+}
+
+/* ---------- Navigation Links ---------- */
+.dc-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cream);
+  transition: color 0.18s ease, background-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.dc-nav-link:hover {
+  color: var(--pink-soft);
+  background: rgba(255, 111, 192, 0.12);
+}
+
+.dc-nav-link.is-active-pink {
+  color: var(--pink-soft);
+  background: rgba(255, 111, 192, 0.14);
+  font-weight: 600;
+}
+
+.dc-nav-link.is-active-blue {
+  color: var(--blue);
+  background: rgba(154, 208, 255, 0.14);
+  font-weight: 600;
+}
+
+.dc-nav-link.is-active-gold {
+  color: var(--gold);
+  background: rgba(240, 207, 138, 0.14);
+  font-weight: 600;
+}
+
+/* ---------- Buttons (ตรงตาม design-reference/*.dc.html) ---------- */
+.btn-p:not(.hidden):not(.max-lg\:hidden),
+.btn-s:not(.hidden):not(.max-lg\:hidden),
+.btn-b:not(.hidden):not(.max-lg\:hidden),
+.btn-primary:not(.hidden):not(.max-lg\:hidden),
+.btn-secondary:not(.hidden):not(.max-lg\:hidden),
+.btn-blue:not(.hidden):not(.max-lg\:hidden),
+.btn-ghost:not(.hidden):not(.max-lg\:hidden) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+    box-shadow 0.2s ease, transform 0.18s ease;
+}
+
+.btn-p,
+.btn-primary {
+  background: var(--pink);
+  border: 1.5px solid var(--pink);
+  color: #1a0716;
+  box-shadow: 0 0 28px rgba(255, 111, 192, 0.45);
+}
+
+.btn-p:hover:not(:disabled),
+.btn-primary:hover:not(:disabled) {
+  background: #ff8acd;
+  border-color: #ff8acd;
+  color: #1a0716;
+}
+
+.btn-s,
+.btn-secondary {
+  background: transparent;
+  border: 1.5px solid var(--pink);
+  color: var(--pink-soft);
+}
+
+.btn-s:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 111, 192, 0.14);
+  color: var(--pink-soft);
+}
+
+.btn-b {
+  background: transparent;
+  border: 1.5px solid var(--blue);
+  color: var(--blue);
+}
+
+.btn-b:hover:not(:disabled) {
+  background: rgba(154, 208, 255, 0.14);
+  color: var(--blue);
+}
+
+/* Solid Blue Primary (ใช้ที่หน้าเช็กพัสดุตาม track-parcel.dc.html) */
+.btn-blue-solid,
+.btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+  background: var(--blue);
+  border: 1.5px solid var(--blue);
+  color: #07182b;
+  box-shadow: 0 0 28px rgba(154, 208, 255, 0.35);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-blue-solid:hover:not(:disabled),
+.btn-blue:hover:not(:disabled) {
+  background: #b6deff;
+  border-color: #b6deff;
+  color: #07182b;
+}
+
+.btn-ghost {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 500;
+  background: transparent;
+  border: 1.5px solid var(--line);
+  color: var(--cream);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--pink);
+  color: var(--pink-soft);
+  background: rgba(255, 111, 192, 0.1);
+}
+
+.btn-p:disabled,
+.btn-s:disabled,
+.btn-b:disabled,
+.btn-blue-solid:disabled,
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-blue:disabled,
+.btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ปุ่มไอคอนกลม 44x44 สำหรับมือถือ (home-mobile-390.dc.html) */
+.icon-btn,
+.btn-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line);
+  background: rgba(26, 13, 39, 0.85);
+  color: var(--cream);
+  cursor: pointer;
+  position: relative;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.icon-btn:hover,
+.btn-icon:hover {
+  border-color: var(--pink);
+  color: var(--pink-soft);
+  background: rgba(255, 111, 192, 0.14);
+}
+
+/* ปุ่มกรองสินค้า (.chip) */
+.dc-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-family: 'Prompt', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--pink-soft);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.dc-chip:hover {
+  border-color: var(--pink);
+  background: rgba(255, 111, 192, 0.12);
+}
+
+.dc-chip[aria-pressed="true"],
+.dc-chip.is-active {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #1a0716;
+}
+
+/* ปุ่มเพิ่ม/ลดจำนวนในตะกร้า (.qty) */
+.dc-qty {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: #10061a;
+  color: var(--cream);
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: 'Prompt', sans-serif;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.dc-qty:hover:not(:disabled) {
+  border-color: var(--pink);
+  color: var(--pink-soft);
+}
+
+/* ---------- Form Fields (cart-checkout.dc.html & track-parcel.dc.html) ---------- */
+.dc-field,
+.xevie-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #10061a;
+  color: var(--cream);
+  font-family: 'Prompt', sans-serif;
+  font-size: 16px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+textarea.dc-field,
+textarea.xevie-input {
+  padding: 14px 18px;
+  min-height: 96px;
+  resize: vertical;
+}
+
+.dc-field::placeholder,
+.xevie-input::placeholder {
+  color: rgba(205, 185, 218, 0.55);
+}
+
+.dc-field:focus,
+.xevie-input:focus {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+  border-color: var(--pink);
+}
+
+.dc-field.is-blue-focus:focus {
+  outline-color: var(--blue);
+  border-color: var(--blue);
+}
+
+.dc-field[aria-invalid="true"],
+.xevie-input[aria-invalid="true"] {
+  border-color: #ff7a9e;
+}
+
+.dc-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+select.xevie-input {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem;
+}
+
+/* ---------- Cards & Double Gold Frames ---------- */
+.dc-card,
+.xevie-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+}
+
+.double-gold-outer {
+  padding: 6px;
+  border-radius: 32px;
+  border: 1px solid var(--gold);
+  background: transparent;
+}
+
+.double-gold-inner {
+  border-radius: 26px;
+  border: 1px solid rgba(240, 207, 138, 0.45);
+  background: linear-gradient(180deg, rgba(255, 111, 192, 0.1), rgba(154, 208, 255, 0.07));
+}
+
+@media (max-width: 639px) {
+  .double-gold-outer {
+    padding: 5px;
+    border-radius: 24px;
+  }
+  .double-gold-inner {
+    border-radius: 19px;
+  }
+}
+
+/* Diagonal placeholder pattern from shop.dc.html / wallpapers.dc.html */
+.dc-placeholder-stripes {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.045) 0 12px,
+      rgba(255, 255, 255, 0) 12px 24px
+    ),
+    linear-gradient(160deg, #2c1542, #1a0d27);
+}
+
+/* ---------- Legacy Compatibility Helpers (/admin, /account, etc.) ---------- */
+.xevie-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--cream);
+}
+
+.zone-chip-preorder {
+  background: #ff6fc0;
+  color: #1a0716;
+  border-color: #ff6fc0;
+}
+
+.zone-chip-giveaway {
+  background: #9ad0ff;
+  color: #07182b;
+  border-color: #9ad0ff;
+}
+
+.zone-chip-sale {
+  background: #f0cf8a;
+  color: #2a1a00;
+  border-color: #f0cf8a;
+}
+
+.xevie-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Cormorant Garamond', 'Prompt', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--gold);
+}
+
+.xevie-display,
+.xevie-wordmark {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+.link-underline {
+  color: var(--pink-soft);
+  text-decoration: none;
+}
+
+.link-underline:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Ornaments & Animations ---------- */
+.dc-glow {
+  filter: drop-shadow(0 0 8px rgba(255, 111, 192, 0.8));
+}
+
+.dc-flame {
+  filter: drop-shadow(0 0 10px rgba(255, 111, 192, 0.9));
+  animation: dcFloaty 5s ease-in-out infinite;
+}
+
+.dc-flame-2 {
+  animation-delay: -2s;
+}
+
+.dc-flame-3 {
+  animation-delay: -3.5s;
+}
+
+.dc-ecg,
+.xevie-ecg-path {
+  stroke-dasharray: 100;
+  animation: dcDraw 3.6s linear infinite;
+}
+
+.dc-dot,
+.xevie-dot-blink {
+  animation: dcBlink 1.6s ease-in-out infinite;
+}
+
+.xevie-page-enter {
+  animation: dcPageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dcFloaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes dcDraw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes dcBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes dcPageEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ซ่อนปุ่มเล่นวิดีโอของระบบบน iOS / In-App WebView สำหรับวิดีโอพื้นหลังแบบไร้เสียง */
+.xevie-bg-video::-webkit-media-controls,
+.xevie-bg-video::-webkit-media-controls-panel,
+.xevie-bg-video::-webkit-media-controls-play-button,
+.xevie-bg-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+/* ลูกไฟดวงวิญญาณและผีเสื้อบรรยากาศบนหน้าเว็บ */
+.xevie-soul-float {
+  animation: dcFloaty 5s ease-in-out infinite;
+}
+
+.xevie-soul-flicker {
+  transform-origin: 50% 68%;
+  animation: xevieAppSoulFlicker 2.4s ease-in-out infinite;
+}
+
+.xevie-soul-drift {
+  animation: xevieAppSoulDrift var(--sw-dur, 5.2s) ease-in-out var(--sw-delay, 0s) infinite;
+}
+
+@keyframes xevieAppSoulDrift {
+  0%, 100% {
+    opacity: 0.34;
+    transform: translate3d(0, 0, 0) scale(0.86);
+  }
+  45% {
+    opacity: 0.94;
+    transform: translate3d(12px, -20px, 0) scale(1.16);
+  }
+  75% {
+    opacity: 0.58;
+    transform: translate3d(-9px, 6px, 0) scale(0.95);
+  }
+}
+
+@keyframes xevieAppSoulFlicker {
+  0%, 100% { transform: scaleY(1) skewX(0deg); }
+  35%      { transform: scaleY(1.07) skewX(-2.8deg); }
+  70%      { transform: scaleY(0.95) skewX(2.4deg); }
+}
+
+/* ลูกตาวิญญาณสองสีฟุ้งละมุน ลอยขยับสมูท */
+.xevie-spirit-eye {
+  will-change: transform, opacity;
+  animation: xevieSpiritEyeFloat 6.2s ease-in-out infinite;
+}
+
+.xevie-spirit-eye--blue {
+  animation-delay: -3.1s;
+}
+
+.xevie-spirit-eye-halo {
+  will-change: transform, opacity;
+  animation: xevieSpiritEyeHalo 4.4s ease-in-out infinite;
+}
+
+.xevie-spirit-eye--blue .xevie-spirit-eye-halo {
+  animation-delay: -2.2s;
+}
+
+@keyframes xevieSpiritEyeFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(2.5px, -5.5px, 0) scale(1.04) rotate(2.8deg);
+  }
+  50% {
+    transform: translate3d(-2px, -9px, 0) scale(0.98) rotate(-2deg);
+  }
+  75% {
+    transform: translate3d(-3px, -3px, 0) scale(1.03) rotate(1.6deg);
+  }
+}
+
+@keyframes xevieSpiritEyeHalo {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* แท่งคลื่นเสียงบนปุ่มกล่องเพลง BGM */
+.xevie-bgm-bar {
+  width: 2.5px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: xevieBgmEq 0.95s ease-in-out infinite;
+}
+.xevie-bgm-bar--1 { height: 6px; animation-delay: 0s; }
+.xevie-bgm-bar--2 { height: 13px; animation-delay: 0.22s; }
+.xevie-bgm-bar--3 { height: 8px; animation-delay: 0.42s; }
+
+@keyframes xevieBgmEq {
+  0%, 100% { height: 4px; opacity: 0.7; }
+  50%      { height: 14px; opacity: 1; }
+}
+
+/* ---------- Interactive Cursor Hover Effects on Cards ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .xevie-hover-card {
+    position: relative;
+    isolation: isolate;
+    --mx: 50%;
+    --my: 50%;
+    --rx: 0deg;
+    --ry: 0deg;
+    --card-glow: rgba(255, 111, 192, 0.22);
+    --card-border-hover: rgba(240, 207, 138, 0.72);
+    transform: perspective(960px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+    transition:
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.28s ease;
+    will-change: transform, box-shadow;
+  }
+
+  .xevie-hover-card--blue {
+    --card-glow: rgba(154, 208, 255, 0.22);
+    --card-border-hover: rgba(154, 208, 255, 0.8);
+  }
+
+  .xevie-hover-card--gold {
+    --card-glow: rgba(240, 207, 138, 0.22);
+    --card-border-hover: rgba(240, 207, 138, 0.88);
+  }
+
+  .xevie-hover-card:hover {
+    transform: perspective(960px) translate3d(0, -5px, 0) rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg));
+    border-color: var(--card-border-hover) !important;
+    box-shadow:
+      0 18px 42px -14px rgba(0, 0, 0, 0.82),
+      0 0 34px -4px var(--card-glow),
+      inset 0 1px 0 rgba(255, 240, 250, 0.18) !important;
+  }
+
+  /* แสงออร่าวิญญาณวิ่งตามปลายเมาส์ภายในตัวการ์ด */
+  .xevie-hover-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    background: radial-gradient(
+      280px circle at var(--mx, 50%) var(--my, 50%),
+      var(--card-glow),
+      rgba(240, 207, 138, 0.08) 42%,
+      transparent 76%
+    );
+    mix-blend-mode: screen;
+    transition: opacity 0.28s ease;
+  }
+
+  .xevie-hover-card:hover::before {
+    opacity: 1;
+  }
+
+  /* แสงวิบวับ (Foil Sheen) พาดทแยงมุมนุ่มๆ เมื่อเอาเมาส์ชี้ */
+  .xevie-hover-card::after {
+    content: '✦';
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(255, 111, 192, 0.9);
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    transform: scale(0.4) rotate(-25deg);
+    transition: opacity 0.26s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .xevie-hover-card:hover::after {
+    opacity: 0.92;
+    transform: scale(1) rotate(0deg);
+  }
+
+  .xevie-hover-card--no-sparkle::after {
+    display: none;
+  }
+
+  /* เอฟเฟกต์กรอบทองซ้อนสองชั้น (.double-gold-outer) เมื่อชี้เมาส์ */
+  .double-gold-outer {
+    position: relative;
+    --mx: 50%;
+    --my: 50%;
+    --rx: 0deg;
+    --ry: 0deg;
+    transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease,
+      border-color 0.28s ease;
+  }
+
+  .double-gold-outer:hover {
+    transform: perspective(1100px) translate3d(0, -3px, 0) rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg));
+    box-shadow:
+      0 20px 50px -18px rgba(0, 0, 0, 0.8),
+      0 0 38px -8px rgba(240, 207, 138, 0.28),
+      0 0 28px -8px rgba(255, 111, 192, 0.24);
+  }
+
+  .double-gold-outer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(240, 207, 138, 0.16),
+      rgba(255, 111, 192, 0.08) 45%,
+      transparent 78%
+    );
+    mix-blend-mode: screen;
+    transition: opacity 0.3s ease;
+  }
+
+  .double-gold-outer:hover::before {
+    opacity: 1;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* ==========================================================================
+   GACHA SPIRIT DRAW CHAMBER (อ้างอิง Gacha.dc.html โทน Ash-Rose หม่นขลัง)
+   ========================================================================== */
+.gacha-chamber {
+  --g-bg: #06040a;
+  --g-card: #0e0a14;
+  --g-line: rgba(159, 180, 201, 0.2);
+  --g-ash: #9fb4c9;
+  --g-rose: #d9a3bb;
+  --g-bone: #ece4da;
+  --g-gold: #d8c183;
+  --g-muted: #a99fb5;
+  color: var(--g-bone);
+  font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+  font-weight: 300;
+}
+
+.gacha-chamber h1,
+.gacha-chamber h2,
+.gacha-chamber h3 {
+  font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+  color: var(--g-bone);
+}
+
+.gacha-btn-s {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid rgba(217, 163, 187, 0.6);
+  background: transparent;
+  color: var(--g-rose);
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.gacha-btn-s:hover:not(:disabled) {
+  background: rgba(217, 163, 187, 0.12);
+}
+
+.gacha-btn-s:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gacha-pull {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 200px;
+  min-height: 64px;
+  padding: 8px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--g-bone);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  box-sizing: border-box;
+  border: 1px solid rgba(159, 180, 201, 0.55);
+  background: rgba(10, 8, 16, 0.6);
+  box-shadow: 0 0 28px rgba(159, 180, 201, 0.12), inset 0 0 22px rgba(159, 180, 201, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+.gacha-pull small {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--g-muted);
+  letter-spacing: 0;
+}
+
+.gacha-pull:hover:not(:disabled) {
+  border-color: var(--g-ash);
+  box-shadow: 0 0 40px rgba(159, 180, 201, 0.28), inset 0 0 26px rgba(159, 180, 201, 0.1);
+}
+
+.gacha-pull.main {
+  border-color: rgba(217, 163, 187, 0.75);
+  background: linear-gradient(180deg, rgba(217, 163, 187, 0.16), rgba(217, 163, 187, 0.05));
+  box-shadow: 0 0 34px rgba(217, 163, 187, 0.2), inset 0 0 24px rgba(217, 163, 187, 0.08);
+}
+
+.gacha-pull.main:hover:not(:disabled) {
+  border-color: var(--g-rose);
+  box-shadow: 0 0 46px rgba(217, 163, 187, 0.36), inset 0 0 28px rgba(217, 163, 187, 0.14);
+}
+
+.gacha-pull:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gacha-rail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--g-bone);
+  text-align: left;
+}
+
+.gacha-rail:hover .gacha-medal {
+  box-shadow: 0 0 22px currentColor;
+}
+
+.gacha-medal {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  background: rgba(8, 6, 12, 0.7);
+  flex: none;
+  box-sizing: border-box;
+  transition: box-shadow 0.22s ease;
+}
+
+.gacha-tab {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.gacha-btn-s:focus-visible,
+.gacha-pull:focus-visible,
+.gacha-rail:focus-visible,
+.gacha-tab:focus-visible {
+  outline: 2px solid var(--g-ash);
+  outline-offset: 3px;
+}
+
+.gacha-fog {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(159, 180, 201, 0.13), rgba(159, 180, 201, 0));
+  animation: gacha-drift 26s ease-in-out infinite alternate;
+}
+
+.gacha-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.gacha-vig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 42%,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+}
+
+.gacha-ash {
+  position: absolute;
+  top: -24px;
+  background: rgba(236, 228, 218, 0.7);
+  border-radius: 50% 0 50% 0;
+  pointer-events: none;
+  animation: gacha-fall linear infinite;
+}
+
+.gacha-flame {
+  filter: drop-shadow(0 0 10px rgba(159, 200, 255, 0.8));
+  animation: gacha-floaty 6s ease-in-out infinite, gacha-flick 3.3s ease-in-out infinite;
+}
+
+.gacha-ecg {
+  stroke-dasharray: 100;
+  animation: gacha-draw 5s linear infinite;
+}
+
+.gacha-slow {
+  animation: gacha-spin 90s linear infinite;
+}
+
+.gacha-float {
+  animation: gacha-floaty 7s ease-in-out infinite;
+}
+
+.gacha-shake {
+  animation: gacha-shake 0.42s linear infinite;
+}
+
+.gacha-beat {
+  animation: gacha-beat 1.4s ease-in-out infinite;
+}
+
+.gacha-reveal {
+  animation: gacha-reveal 1.1s ease both;
+}
+
+.gacha-ssr-glow {
+  animation: gacha-reveal 1.1s ease both, gacha-shimmer 2.6s ease-in-out 1.4s infinite;
+}
+
+.gacha-field {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(159, 180, 201, 0.28);
+  background: rgba(6, 4, 10, 0.78);
+  color: var(--g-bone);
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.gacha-field:focus {
+  outline: none;
+  border-color: var(--g-ash);
+  box-shadow: 0 0 0 2px rgba(159, 180, 201, 0.18);
+}
+
+@keyframes gacha-drift {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(80px); }
+}
+
+@keyframes gacha-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translate3d(46px, 940px, 0) rotate(260deg); opacity: 0; }
+}
+
+@keyframes gacha-floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes gacha-flick {
+  0%, 100% { opacity: 1; }
+  22% { opacity: 0.55; }
+  30% { opacity: 0.95; }
+  58% { opacity: 0.7; }
+}
+
+@keyframes gacha-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes gacha-spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gacha-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  20% { transform: translate(-6px, 2px) rotate(-3deg); }
+  40% { transform: translate(5px, -3px) rotate(3deg); }
+  60% { transform: translate(-4px, 3px) rotate(-2deg); }
+  80% { transform: translate(6px, -2px) rotate(2deg); }
+}
+
+@keyframes gacha-beat {
+  0%, 100% { opacity: 0.45; }
+  15% { opacity: 1; }
+  30% { opacity: 0.5; }
+  45% { opacity: 0.9; }
+}
+
+@keyframes gacha-reveal {
+  from { opacity: 0; filter: blur(10px); transform: translateY(14px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes gacha-shimmer {
+  0%, 100% { box-shadow: 0 0 22px rgba(216, 193, 131, 0.35); }
+  50% { box-shadow: 0 0 46px rgba(216, 193, 131, 0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gacha-fog,
+  .gacha-ash,
+  .gacha-flame,
+  .gacha-ecg,
+  .gacha-slow,
+  .gacha-float,
+  .gacha-shake,
+  .gacha-beat,
+  .gacha-reveal,
+  .gacha-ssr-glow {
+    animation: none !important;
+  }
+  .gacha-ash {
+    display: none !important;
+  }
+}
+
+/* =========================================================================
+   BOOSTER CARD PACK TEAR & HOLOGRAPHIC COLLECTIBLE CARD (00:00 - 00:06)
+   ========================================================================= */
+@property --holo-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes gacha-holo-spin {
+  to {
+    --holo-angle: 360deg;
+  }
+}
+
+@keyframes gacha-pack-drop-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0) scale(0.86) rotate(-2deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.02) rotate(0.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes gacha-foil-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%,
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+@keyframes gacha-pack-top-fly {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  28% {
+    transform: translate3d(18%, -10%, 0) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(145%, -26%, 0) rotate(26deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gacha-pack-body-exit {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: translate3d(0, 14px, 0) scale(1.02);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(0, 160px, 0) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes gacha-card-pop-reveal {
+  0% {
+    opacity: 0;
+    filter: brightness(2.3) blur(10px);
+    transform: translate3d(0, 36px, 0) scale(0.78);
+  }
+  55% {
+    opacity: 1;
+    filter: brightness(1.18) blur(0px);
+    transform: translate3d(0, -6px, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gacha-holo-aura-shift {
+  0%,
+  100% {
+    box-shadow:
+      0 0 38px rgba(255, 166, 218, 0.42),
+      0 0 78px rgba(255, 230, 143, 0.28),
+      0 18px 46px rgba(0, 0, 0, 0.72);
+  }
+  33% {
+    box-shadow:
+      0 0 42px rgba(152, 247, 223, 0.42),
+      0 0 82px rgba(163, 198, 255, 0.3),
+      0 18px 46px rgba(0, 0, 0, 0.72);
+  }
+  66% {
+    box-shadow:
+      0 0 42px rgba(215, 158, 255, 0.45),
+      0 0 82px rgba(255, 192, 159, 0.3),
+      0 18px 46px rgba(0, 0, 0, 0.72);
+  }
+}
+
+@keyframes gacha-twinkle {
+  0%,
+  100% {
+    transform: scale(0.7) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.gacha-pack-enter {
+  animation: gacha-pack-drop-in 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gacha-foil-sheen::after {
+  content: '';
+  position: absolute;
+  inset: -20% 0;
+  width: 52%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: gacha-foil-sweep 3.4s ease-in-out infinite;
+}
+
+.gacha-pack-top-rip {
+  animation: gacha-pack-top-fly 0.68s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+}
+
+.gacha-pack-body-drop {
+  animation: gacha-pack-body-exit 0.72s 0.14s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+}
+
+.gacha-holo-card-enter {
+  animation: gacha-card-pop-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gacha-holo-frame-ssr {
+  background: conic-gradient(
+    from var(--holo-angle),
+    #ffa8dc,
+    #ffe694,
+    #a2f7e2,
+    #9ec7ff,
+    #d6a4ff,
+    #ffc29e,
+    #ffa8dc
+  );
+  animation:
+    gacha-holo-spin 5.2s linear infinite,
+    gacha-holo-aura-shift 4.5s ease-in-out infinite;
+}
+
+.gacha-holo-frame-r {
+  background: conic-gradient(
+    from var(--holo-angle),
+    #ffd1e8,
+    #f0a4ca,
+    #fbe4b4,
+    #ff9ed2,
+    #e5c2f9,
+    #ffd1e8
+  );
+  animation: gacha-holo-spin 7s linear infinite;
+  box-shadow:
+    0 0 34px rgba(217, 163, 187, 0.38),
+    0 18px 44px rgba(0, 0, 0, 0.72);
+}
+
+.gacha-holo-frame-n {
+  background: linear-gradient(135deg, #eef4fb 0%, #9fb4c9 38%, #ffffff 54%, #7e96b0 100%);
+  box-shadow:
+    0 0 24px rgba(159, 180, 201, 0.25),
+    0 16px 40px rgba(0, 0, 0, 0.7);
+}
+
+.gacha-star-twinkle {
+  animation: gacha-twinkle 2.1s ease-in-out infinite;
+}
+
+@keyframes gacha-slash-sweep {
+  0% {
+    transform: translateX(-30%) scaleX(0.1);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(30%) scaleX(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes gacha-shockwave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes gacha-burst-particle {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--bx), var(--by), 0) scale(1.1) rotate(var(--br));
+    opacity: 0;
+  }
+}
+
+@keyframes gacha-card-3d-flip-reveal {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 50px, -120px) rotateY(-180deg) scale(0.68);
+  }
+  58% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, -10px, 30px) rotateY(12deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes gacha-holo-prism-pan {
+  0% {
+    background-position: 0% 50%, 0 0;
+  }
+  50% {
+    background-position: 100% 50%, 24px 24px;
+  }
+  100% {
+    background-position: 0% 50%, 0 0;
+  }
+}
+
+.gacha-slash-beam {
+  animation: gacha-slash-sweep 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gacha-shockwave-ring {
+  animation: gacha-shockwave 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gacha-burst-piece {
+  animation: gacha-burst-particle 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gacha-card-flip-in {
+  animation: gacha-card-3d-flip-reveal 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gacha-holo-prism-overlay {
+  background-image:
+    linear-gradient(
+      125deg,
+      rgba(255, 110, 199, 0) 0%,
+      rgba(255, 128, 213, 0.48) 22%,
+      rgba(255, 232, 133, 0.52) 36%,
+      rgba(130, 255, 226, 0.5) 50%,
+      rgba(143, 190, 255, 0.52) 64%,
+      rgba(218, 148, 255, 0.48) 78%,
+      rgba(255, 110, 199, 0) 100%
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1.6px);
+  background-size: 260% 260%, 16px 16px;
+  animation: gacha-holo-prism-pan 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-flame,
+  .dc-ecg,
+  .xevie-ecg-path,
+  .dc-dot,
+  .xevie-dot-blink,
+  .xevie-page-enter {
+    animation: none !important;
+  }
+  .dc-ecg,
+  .xevie-ecg-path {
+    stroke-dashoffset: 0;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

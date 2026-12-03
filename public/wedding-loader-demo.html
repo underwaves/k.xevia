@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ตัวอย่างหน้าโหลด "ประตูวิวาห์" — Xevie (เซวี่)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Mali:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- โหลด CSS ของหน้าโหลดประตูวิวาห์ (Pure CSS) -->
+    <link rel="stylesheet" href="/wedding-loader.css?v=11" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #FFF8EE;
+        color: #45344D;
+        font-family: 'Sarabun', sans-serif;
+        padding: 1.5rem;
+      }
+      .demo-card {
+        max-width: 460px;
+        width: 100%;
+        background: #FFFDF8;
+        border: 1.5px solid #C79B3B;
+        border-radius: 24px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 12px 32px -16px rgba(69, 52, 77, 0.2);
+      }
+      .demo-card h1 {
+        font-family: 'Mali', sans-serif;
+        margin: 0 0 0.5rem;
+      }
+      .demo-card p {
+        color: #6E5B78;
+        font-size: 0.95rem;
+        margin: 0 0 1.25rem;
+      }
+      .demo-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+      }
+      .demo-btn {
+        min-height: 44px;
+        padding: 0 1.25rem;
+        border-radius: 999px;
+        border: 1.5px solid #C79B3B;
+        background: #F2A9C6;
+        color: #2A1933;
+        font-family: 'Mali', sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .demo-btn-alt {
+        background: #E1EEF9;
+        color: #45344D;
+        border-color: #A9CCEE;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="demo-card">
+      <h1>เปิดประตูวิวาห์เรียบร้อยแล้ว!</h1>
+      <p>
+        หน้านี้เป็นตัวอย่างแบบ HTML + CSS + JavaScript ล้วน ไม่ใช้เฟรมเวิร์ก
+        สามารถกดปุ่มด้านล่างเพื่อเล่นแอนิเมชันประตูวิวาห์ซ้ำ หรือสลับโหมดมืด/สว่างได้ทันที
+      </p>
+      <div class="demo-actions">
+        <button type="button" class="demo-btn" id="replay-btn">เล่นประตูวิวาห์ซ้ำ</button>
+        <button type="button" class="demo-btn demo-btn-alt" id="theme-btn">สลับโหมดมืด/สว่าง</button>
+        <a href="/" class="demo-btn demo-btn-alt">กลับหน้าร้านหลัก</a>
+      </div>
+    </main>
+
+    <!-- ตั้งค่าให้หน้าเดโมเล่นทุกครั้ง (ไม่ติด sessionStorage) -->
+    <script>
+      window.__XEVIE_DEMO_LOADER__ = true;
+    </script>
+    <script src="/wedding-loader.js?v=11"></script>
+    <script>
+      document.getElementById('replay-btn').addEventListener('click', function () {
+        if (window.XevieWeddingLoader) window.XevieWeddingLoader.replay();
+      });
+      document.getElementById('theme-btn').addEventListener('click', function () {
+        var root = document.documentElement;
+        var isDark = root.dataset.theme === 'dark';
+        root.dataset.theme = isDark ? 'light' : 'dark';
+        document.body.style.background = isDark ? '#FFF8EE' : '#171329';
+        document.body.style.color = isDark ? '#45344D' : '#F6EAF0';
+      });
+    </script>
+  </body>
+</html>

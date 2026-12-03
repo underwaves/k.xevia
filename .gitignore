@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.local
+.DS_Store
+
+# Security & build/runtime ignores
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.open-next/
+.next/
+build/
+.venv/
+__pycache__/
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
+Art-20261124T135033Z-1-001.zip
+Art/ขยับได้/Dream 32.mp4
+Art/ขยับได้/ดำ.gif
+Art/ฉากหลัง/ฉากหลัง2.mp4
